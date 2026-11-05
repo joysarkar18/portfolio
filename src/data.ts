@@ -150,7 +150,6 @@ export const projects: Project[] = [
       'Speech in, spoken answer out. Raahi listens to a driver, calls LLM-backed assistant APIs and replies in real time over LiveKit/WebRTC — routing intents to nearby drivers, routes, fraud checks and services. Voice replies run on an open-source TTS model I deployed.',
     tags: ['LiveKit', 'WebRTC', 'Speech-to-text', 'TTS', 'LLM APIs'],
     icon: '/icons/raahi.png',
-    screen: '/screens/raahi-ai.png',
     hue: ['#b388ff', '#4cc9ff'],
     metric: 'Live in CabsWale Partner',
     featured: true,
