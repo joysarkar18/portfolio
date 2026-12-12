@@ -240,9 +240,9 @@ export default function Story() {
         <div className="grid-bg pointer-events-none absolute inset-0 opacity-50" />
         <div
           className="pointer-events-none absolute right-[-10%] top-[10%] h-[70vh] w-[70vh] rounded-full opacity-25 blur-[120px] transition-colors duration-700 lg:right-[5%]"
-          style={{ background: ch.glow }}
+          style={{ background: `color-mix(in oklab, ${ch.glow} 55%, var(--color-accent))` }}
         />
-        <div className="pointer-events-none absolute -left-40 bottom-0 h-[50vh] w-[50vh] rounded-full bg-violet/10 blur-[140px]" />
+        <div className="pointer-events-none absolute -left-40 bottom-0 h-[50vh] w-[50vh] rounded-full bg-accent-2/10 blur-[140px]" />
 
         <div className="relative mx-auto flex h-full max-w-6xl flex-col px-5 pt-[76px] lg:flex-row lg:items-center lg:gap-24 lg:px-8 lg:pt-10">
           {/* captions */}
@@ -254,7 +254,7 @@ export default function Story() {
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-sky lg:text-xs">{ch.eyebrow}</p>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-accent lg:text-xs">{ch.eyebrow}</p>
                 <h2
                   className={`mt-2 font-display font-extrabold leading-[1.08] tracking-tight lg:mt-4 ${
                     index === 0 ? 'text-[1.85rem] sm:text-5xl lg:text-[3.6rem]' : 'text-[1.6rem] sm:text-4xl lg:text-[2.9rem]'
@@ -269,7 +269,7 @@ export default function Story() {
                     href={ch.link.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-6 hidden items-center gap-1.5 text-sm font-semibold text-sky hover:text-white lg:inline-flex"
+                    className="mt-6 hidden items-center gap-1.5 text-sm font-semibold text-accent hover:text-fg lg:inline-flex"
                   >
                     Open on {ch.link.label} <ArrowUpRight className="h-4 w-4" />
                   </a>
@@ -278,7 +278,7 @@ export default function Story() {
                   <div className="mt-4 flex flex-wrap gap-2.5 lg:mt-8 lg:gap-3">
                     <a
                       href={`mailto:${profile.email}`}
-                      className="inline-flex items-center gap-2 rounded-xl bg-fg px-4 py-2.5 text-sm font-semibold text-base transition hover:-translate-y-0.5 hover:bg-white lg:px-5 lg:py-3"
+                      className="inline-flex items-center gap-2 rounded-xl bg-fg px-4 py-2.5 text-sm font-semibold text-base transition hover:-translate-y-0.5 hover:bg-fg/85 lg:px-5 lg:py-3"
                     >
                       <Mail className="h-4 w-4" /> Email me
                     </a>
@@ -286,7 +286,7 @@ export default function Story() {
                       href={profile.resume}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-surface-2/80 px-4 py-2.5 text-sm font-medium transition hover:-translate-y-0.5 hover:border-sky/40 hover:text-sky lg:py-3"
+                      className="inline-flex items-center gap-2 rounded-xl border border-ink/10 bg-surface-2/80 px-4 py-2.5 text-sm font-medium transition hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent lg:py-3"
                     >
                       <FileText className="h-4 w-4" /> Resume
                     </a>
@@ -364,14 +364,14 @@ export default function Story() {
               </span>
               <span
                 className={`block h-1.5 rounded-full transition-all duration-300 ${
-                  i === index ? 'w-6 bg-sky' : i < index ? 'w-1.5 bg-white/40' : 'w-1.5 bg-white/15'
+                  i === index ? 'w-6 bg-accent' : i < index ? 'w-1.5 bg-ink/40' : 'w-1.5 bg-ink/15'
                 }`}
               />
             </button>
           ))}
         </nav>
-        <div className="absolute inset-x-0 bottom-0 h-[2px] bg-white/5 lg:hidden">
-          <div ref={progressBar} className="h-full origin-left bg-sky" style={{ transform: 'scaleX(0)' }} />
+        <div className="absolute inset-x-0 bottom-0 h-[2px] bg-ink/5 lg:hidden">
+          <div ref={progressBar} className="h-full origin-left bg-accent" style={{ transform: 'scaleX(0)' }} />
         </div>
       </div>
     </section>

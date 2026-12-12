@@ -16,7 +16,7 @@ export default function Outro() {
       <div className="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-28">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-sky">Put the phone down</p>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent">Put the phone down</p>
             <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
               Hiring a mobile engineer <br className="hidden sm:block" />
               <span className="text-gradient">for an AI product?</span>
@@ -28,7 +28,7 @@ export default function Outro() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-fg px-5 py-3 text-sm font-semibold text-base transition hover:-translate-y-0.5 hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-xl bg-fg px-5 py-3 text-sm font-semibold text-base transition hover:-translate-y-0.5 hover:bg-fg/85"
               >
                 <Mail className="h-4 w-4" /> {profile.email}
               </a>
@@ -36,7 +36,7 @@ export default function Outro() {
                 href={profile.resume}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-surface-2/80 px-5 py-3 text-sm font-medium transition hover:-translate-y-0.5 hover:border-sky/40 hover:text-sky"
+                className="inline-flex items-center gap-2 rounded-xl border border-ink/10 bg-surface-2/80 px-5 py-3 text-sm font-medium transition hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent"
               >
                 <FileText className="h-4 w-4" /> View resume
               </a>
@@ -52,7 +52,7 @@ export default function Outro() {
                   rel="noreferrer"
                   className="card flex items-center gap-4 px-4 py-3.5"
                 >
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/5 text-sky">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-ink/5 text-accent">
                     <l.icon className="h-[18px] w-[18px]" />
                   </span>
                   <span className="min-w-0">

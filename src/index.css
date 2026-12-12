@@ -1,15 +1,27 @@
 @import "tailwindcss";
 
+/*
+ * Page colours come from these tokens. The values here are the default
+ * "Forest" theme; the [data-theme] blocks below swap them (see
+ * src/theme.ts). accent / accent-2 / ink drive the page chrome only. The
+ * apps inside the phone use the fixed palette (sky, lime, violet, amber)
+ * so they look the same in every theme.
+ */
 @theme {
-  --color-base: #080c14;
-  --color-surface: #0e1526;
-  --color-surface-2: #141e34;
-  --color-surface-3: #1a2744;
+  --color-base: #06100c;
+  --color-surface: #0b1a14;
+  --color-surface-2: #10241b;
+  --color-surface-3: #163024;
   --color-line: rgba(255, 255, 255, 0.08);
   --color-line-bright: rgba(255, 255, 255, 0.16);
-  --color-fg: #f8fafc;
-  --color-muted: #94a3b8;
-  --color-subtle: #64748b;
+  --color-fg: #effdf5;
+  --color-muted: #9fbcad;
+  --color-subtle: #688575;
+  --color-accent: #34d399;
+  --color-accent-2: #a3e635;
+  /* Overlay ink: white on dark themes, near-black on light ones. */
+  --color-ink: #ffffff;
+
   --color-sky: #38bdf8;
   --color-lime: #34d399;
   --color-violet: #a78bfa;
@@ -38,11 +50,79 @@
 
 html {
   scroll-behavior: auto;
+  color-scheme: dark;
+  --phone-shadow: rgba(0, 0, 0, 0.85);
+}
+
+/* ---------- Themes (moods) ---------- */
+html[data-theme='midnight'] {
+  --color-base: #080c14;
+  --color-surface: #0e1526;
+  --color-surface-2: #141e34;
+  --color-surface-3: #1a2744;
+  --color-fg: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-subtle: #64748b;
+  --color-accent: #38bdf8;
+  --color-accent-2: #a78bfa;
+}
+html[data-theme='sunset'] {
+  --color-base: #140b0e;
+  --color-surface: #1f1216;
+  --color-surface-2: #2a171d;
+  --color-surface-3: #381e26;
+  --color-fg: #fff6f1;
+  --color-muted: #c9aaa2;
+  --color-subtle: #94766f;
+  --color-accent: #fb923c;
+  --color-accent-2: #f472b6;
+}
+html[data-theme='neon'] {
+  --color-base: #0a0613;
+  --color-surface: #140c22;
+  --color-surface-2: #1c1230;
+  --color-surface-3: #26183f;
+  --color-fg: #fbf7ff;
+  --color-muted: #b7a8cc;
+  --color-subtle: #7d6d94;
+  --color-accent: #e879f9;
+  --color-accent-2: #22d3ee;
+}
+html[data-theme='daylight'] {
+  color-scheme: light;
+  --phone-shadow: rgba(15, 23, 42, 0.4);
+  --color-base: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef2f8;
+  --color-surface-3: #e3e9f3;
+  --color-line: rgba(15, 23, 42, 0.09);
+  --color-line-bright: rgba(15, 23, 42, 0.16);
+  --color-fg: #0b1220;
+  --color-muted: #4b5563;
+  --color-subtle: #6b7280;
+  --color-accent: #0284c7;
+  --color-accent-2: #7c3aed;
+  --color-ink: #0b1220;
+}
+
+/* Theme switch: the new theme spreads out in a circle from the swatch. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 0)); }
+  to { clip-path: circle(150vmax at var(--reveal-x, 50%) var(--reveal-y, 0)); }
 }
 
 body {
   background-color: var(--color-base);
   color: var(--color-fg);
+  transition: background-color 0.4s ease, color 0.4s ease;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -51,14 +131,14 @@ body {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-sky) 30%, transparent);
-  color: #ffffff;
+  background: color-mix(in oklab, var(--color-accent) 30%, transparent);
+  color: var(--color-fg);
 }
 
 /* Subtle, gentle background grid that does not distract or compete with text */
 .grid-bg {
   background-image: radial-gradient(
-    rgba(255, 255, 255, 0.06) 1px,
+    color-mix(in oklab, var(--color-ink) 6%, transparent) 1px,
     transparent 1px
   );
   background-size: 32px 32px;
@@ -66,7 +146,7 @@ body {
 }
 
 .glass {
-  background: rgba(14, 21, 38, 0.75);
+  background: color-mix(in oklab, var(--color-surface) 78%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--color-line);
@@ -75,42 +155,42 @@ body {
 .glass-card {
   background: linear-gradient(
     180deg,
-    rgba(20, 30, 52, 0.6) 0%,
-    rgba(14, 21, 38, 0.8) 100%
+    color-mix(in oklab, var(--color-surface-2) 60%, transparent) 0%,
+    color-mix(in oklab, var(--color-surface) 80%, transparent) 100%
   );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--color-line);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 20px 40px -20px rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-ink) 5%, transparent), 0 20px 40px -20px rgba(0, 0, 0, 0.4);
 }
 
 .card {
   background: linear-gradient(
     180deg,
-    rgba(20, 30, 52, 0.5) 0%,
-    rgba(14, 21, 38, 0.75) 100%
+    color-mix(in oklab, var(--color-surface-2) 50%, transparent) 0%,
+    color-mix(in oklab, var(--color-surface) 75%, transparent) 100%
   );
   border: 1px solid var(--color-line);
   border-radius: 1.25rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 30px -15px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-ink) 4%, transparent), 0 10px 30px -15px rgba(0, 0, 0, 0.35);
   transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card:hover {
-  border-color: rgba(56, 189, 248, 0.35);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 40px -20px rgba(56, 189, 248, 0.15);
+  border-color: color-mix(in oklab, var(--color-accent) 35%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-ink) 8%, transparent), 0 20px 40px -20px color-mix(in oklab, var(--color-accent) 15%, transparent);
 }
 
 /* Crisp, high-contrast text gradient without chromatic blur */
 .text-gradient {
-  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 60%, #c084fc 100%);
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .text-gradient-emerald {
-  background: linear-gradient(135deg, #34d399 0%, #38bdf8 100%);
+  background: linear-gradient(135deg, var(--color-accent-2) 0%, var(--color-accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -123,17 +203,17 @@ body {
   padding: 0.35rem 0.75rem;
   border-radius: 9999px;
   border: 1px solid var(--color-line);
-  background: rgba(20, 30, 52, 0.6);
+  background: color-mix(in oklab, var(--color-surface-2) 60%, transparent);
   font-size: 0.8125rem;
   font-weight: 500;
-  color: #cbd5e1;
+  color: color-mix(in oklab, var(--color-fg) 82%, var(--color-muted));
   transition: all 0.2s ease;
 }
 
 .chip:hover {
-  border-color: rgba(56, 189, 248, 0.4);
-  background: rgba(26, 39, 68, 0.8);
-  color: #f8fafc;
+  border-color: color-mix(in oklab, var(--color-accent) 40%, transparent);
+  background: color-mix(in oklab, var(--color-surface-3) 80%, transparent);
+  color: var(--color-fg);
   transform: translateY(-1px);
 }
 
@@ -145,12 +225,12 @@ body {
   background: var(--color-base);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: color-mix(in oklab, var(--color-ink) 12%, var(--color-base));
   border-radius: 9999px;
   border: 2px solid var(--color-base);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: color-mix(in oklab, var(--color-ink) 22%, var(--color-base));
 }
 
 /* ---------- Phone ---------- */
@@ -159,8 +239,8 @@ body {
   box-shadow:
     inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
     inset 0 0 0 4px #07080b,
-    0 50px 90px -30px rgba(0, 0, 0, 0.85),
-    0 30px 60px -40px rgba(56, 189, 248, 0.25);
+    0 50px 90px -30px var(--phone-shadow),
+    0 30px 60px -40px color-mix(in oklab, var(--color-accent) 25%, transparent);
 }
 .phone-btn {
   position: absolute;
@@ -192,5 +272,6 @@ body {
 .caret { animation: caret 1s steps(1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) { animation: none; }
   .lock-bob, .wave-bar, .mic-ring, .blob, .caret { animation: none; }
 }

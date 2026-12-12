@@ -43,7 +43,7 @@ const Built = ({ id }: { id: string }) => (
   <ul className="space-y-1.5 text-[15px] text-muted">
     {app(id).built.map((b) => (
       <li key={b} className="flex gap-2.5">
-        <span className="mt-2.5 h-1 w-3 shrink-0 rounded-full bg-sky/70" />
+        <span className="mt-2.5 h-1 w-3 shrink-0 rounded-full bg-accent/70" />
         {b}
       </li>
     ))}

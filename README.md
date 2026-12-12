@@ -30,6 +30,7 @@ npm run preview    # serves dist/ at http://localhost:4173
 | Chapter order, length, captions             | `src/story/chapters.tsx`              |
 | Scroll → screen/thumb maths (+ thumb IK)    | `src/story/engine.ts`                 |
 | Phone frame, stage, captions, rail          | `src/story/Story.tsx`                 |
+| Colour themes (moods) and the picker        | `src/theme.ts`, `src/index.css`, `src/components/ThemePicker.tsx` |
 | 3D hand: scene, lights, cuff, phone shape   | `src/story/hand3d/HandScene.ts`       |
 | Hand posing: finger grip + thumb IK         | `src/story/hand3d/rig.ts`             |
 | Hand shape, skin tone, nails                | `src/story/hand3d/skin.ts`            |
@@ -43,6 +44,11 @@ npm run preview    # serves dist/ at http://localhost:4173
 The thumb's base sits just off the phone's lower-right edge, so like a real
 thumb it cannot reach the bottom-left corner. Gesture targets in
 `src/story/engine.ts` are kept inside its reach.
+
+Each colour theme is an `html[data-theme='…']` block of colour tokens in
+`src/index.css` plus an entry in `src/theme.ts`. The page chrome uses the
+`accent`, `accent-2` and `ink` tokens; the apps inside the phone keep their
+own fixed colours in every theme.
 
 To add an app, append it to `apps` in `src/data.ts` and add a chapter with
 `<StoreScreen app={…} />` in `src/story/chapters.tsx`. A chapter's `vh` sets how

@@ -8,7 +8,18 @@
       name="description"
       content="Joy Sarkar is a Senior Flutter Developer building Android and iOS apps used by 500,000+ people — lead mobile engineer at CabsWale, builder of AI voice assistants."
     />
-    <meta name="theme-color" content="#080c14" />
+    <meta name="theme-color" content="#06100c" />
+    <script>
+      // Apply the saved colour theme before first paint (see src/theme.ts).
+      try {
+        var t = localStorage.getItem('theme');
+        var bg = { midnight: '#080c14', sunset: '#140b0e', forest: '#06100c', neon: '#0a0613', daylight: '#f4f6fb' }[t];
+        if (bg) {
+          document.documentElement.dataset.theme = t;
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', bg);
+        }
+      } catch (e) {}
+    </script>
     <meta property="og:title" content="Joy Sarkar — Senior Flutter Developer" />
     <meta
       property="og:description"
