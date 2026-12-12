@@ -152,3 +152,45 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #334155;
 }
+
+/* ---------- Phone ---------- */
+.phone-frame {
+  background: linear-gradient(145deg, #4a505c 0%, #1b1f27 22%, #0d0f14 50%, #262b34 78%, #565c68 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 4px #07080b,
+    0 50px 90px -30px rgba(0, 0, 0, 0.85),
+    0 30px 60px -40px rgba(56, 189, 248, 0.25);
+}
+.phone-btn {
+  position: absolute;
+  width: 4px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(90deg, #2a2f38, #5a606c);
+}
+.phone-glare {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.04) 100%);
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---------- Tiny in-phone animations ---------- */
+@keyframes lock-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.lock-bob { animation: lock-bob 1.6s ease-in-out infinite; }
+
+@keyframes wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.wave-bar { animation: wave 0.9s ease-in-out infinite; transform-origin: center; }
+
+@keyframes mic-ring { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.9); opacity: 0; } }
+.mic-ring { animation: mic-ring 2s ease-out infinite; }
+
+@keyframes blob { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(20px, 14px) scale(1.1); } 66% { transform: translate(-14px, 8px) scale(0.92); } }
+.blob { animation: blob 9s ease-in-out infinite; filter: blur(2px); }
+
+@keyframes caret { 50% { opacity: 0; } }
+.caret { animation: caret 1s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lock-bob, .wave-bar, .mic-ring, .blob, .caret { animation: none; }
+}

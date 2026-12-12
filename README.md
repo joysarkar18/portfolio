@@ -1,15 +1,17 @@
 # joy-portfolio
 
-Personal site for Joy Sarkar — Senior Flutter Developer. Single-page, dark,
-with a three.js hero (a phone whose screen is a live-painted canvas texture,
-orbited by tech chips) and scroll-reveal sections.
+Personal site for Joy Sarkar — Senior Flutter Developer. The whole page is a
+phone held in a hand: as you scroll, the thumb unlocks it, taps Profile in the
+dock, scrolls each app and swipes along the gesture bar to switch to the next
+one. A caption beside the phone tells the same story in plain text.
 
 ## Stack
 
 - Vite + React 19 + TypeScript
 - Tailwind CSS v4 (`@theme` tokens in `src/index.css`)
-- three.js via `@react-three/fiber` + `@react-three/drei` (hero only, lazy-loaded)
-- `framer-motion` for reveals, `lenis` for smooth scrolling
+- `framer-motion` (`useScroll`) for scroll progress, `lenis` for smooth scrolling
+- three.js for the hand (lazy-loaded chunk): a rigged human hand model posed
+  with inverse kinematics, smoothed with Loop subdivision
 
 ## Run
 
@@ -22,19 +24,29 @@ npm run preview    # serves dist/ at http://localhost:4173
 
 ## Where things live
 
-| What                                  | File                                        |
-| ------------------------------------- | ------------------------------------------- |
-| All copy, links, numbers, projects    | `src/data.ts`                               |
-| Colours, fonts, animations            | `src/index.css` (`@theme` block)            |
-| 3D phone, chips, parallax             | `src/three/PhoneScene.tsx`                  |
-| The fake app screens on the phone     | `src/three/screenPainter.ts`                |
-| Sections                              | `src/components/*.tsx`                      |
-| Resume PDF (linked from nav + hero)   | `public/resume.pdf`                         |
-| App icons shown in project cards      | `public/icons/`                             |
+| What                                        | File                                  |
+| ------------------------------------------- | ------------------------------------- |
+| All copy, links, numbers, apps, skills      | `src/data.ts`                         |
+| Chapter order, length, captions             | `src/story/chapters.tsx`              |
+| Scroll → screen/thumb maths (+ thumb IK)    | `src/story/engine.ts`                 |
+| Phone frame, stage, captions, rail          | `src/story/Story.tsx`                 |
+| 3D hand: scene, lights, cuff, phone shape   | `src/story/hand3d/HandScene.ts`       |
+| Hand posing: finger grip + thumb IK         | `src/story/hand3d/rig.ts`             |
+| Hand shape, skin tone, nails                | `src/story/hand3d/skin.ts`            |
+| Hand model (WebXR generic hand, MIT)        | `public/models/hand-right.glb`        |
+| The in-phone apps (390px-wide designs)      | `src/story/screens/*.tsx`             |
+| Resume PDF                                  | `public/joy_resume_v2.pdf`            |
+| Photo (wallpaper, profile, avatar)          | `public/me/`                          |
+| Play Store gallery images                   | `public/store/`                       |
+| Raw home-screen screenshots, app icons      | `public/screens/`, `public/icons/`    |
 
-To update the resume, replace `public/resume.pdf`. To add a project, append to
-`projects` in `src/data.ts` (drop an icon in `public/icons/` or leave `icon`
-unset to get a gradient tile).
+The thumb's base sits just off the phone's lower-right edge, so like a real
+thumb it cannot reach the bottom-left corner. Gesture targets in
+`src/story/engine.ts` are kept inside its reach.
+
+To add an app, append it to `apps` in `src/data.ts` and add a chapter with
+`<StoreScreen app={…} />` in `src/story/chapters.tsx`. A chapter's `vh` sets how
+much scrolling it takes and `swipes` how many thumb swipes scroll its content.
 
 ## Deploy
 
